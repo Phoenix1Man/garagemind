@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'poppler' => [
+        // pdftoppm converts PDF pages to images (scanned documents)
+        'pdftoppm' => env('PDFTOPPM_PATH', 'pdftoppm'),
+    ],
+
 ];

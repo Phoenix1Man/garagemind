@@ -1,0 +1,114 @@
+{
+    "_type": "export",
+    "__export_format": 4,
+    "__export_date": "2026-12-24T00:00:00.000Z",
+    "__export_source": "insomnia.desktop.app:v10",
+    "resources": [
+        {
+            "_id": "wrk_garagemind",
+            "_type": "workspace",
+            "parentId": null,
+            "name": "GarageMind API",
+            "description": "TP2 - 4 essais de l'API REST work-orders (Sanctum).",
+            "scope": "collection"
+        },
+        {
+            "_id": "env_garagemind_base",
+            "_type": "environment",
+            "parentId": "wrk_garagemind",
+            "name": "Base Environment",
+            "data": {
+                "base_url": "http://127.0.0.1:8000",
+                "token": "COLLEZ_VOTRE_TOKEN_ICI"
+            }
+        },
+        {
+            "_id": "req_garagemind_1",
+            "_type": "request",
+            "parentId": "wrk_garagemind",
+            "name": "1 · Liste sans token",
+            "method": "GET",
+            "url": "{{ _.base_url }}/api/work-orders",
+            "headers": [{ "name": "Accept", "value": "application/json" }],
+            "authentication": {},
+            "body": {},
+            "metaSortKey": -400
+        },
+        {
+            "_id": "req_garagemind_2",
+            "_type": "request",
+            "parentId": "wrk_garagemind",
+            "name": "2 · Liste avec token",
+            "method": "GET",
+            "url": "{{ _.base_url }}/api/work-orders",
+            "headers": [{ "name": "Accept", "value": "application/json" }],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": ""
+            },
+            "body": {},
+            "metaSortKey": -300
+        },
+        {
+            "_id": "req_garagemind_3",
+            "_type": "request",
+            "parentId": "wrk_garagemind",
+            "name": "3 · Créer un ordre invalide",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/work-orders",
+            "headers": [
+                { "name": "Accept", "value": "application/json" },
+                { "name": "Content-Type", "value": "application/json" }
+            ],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": ""
+            },
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n\t\"vehicle_id\": 1,\n\t\"symptoms\": \"Le moteur tremble au ralenti et le voyant moteur clignote.\",\n\t\"mileage_at_intake\": 85000\n}"
+            },
+            "metaSortKey": -200
+        },
+        {
+            "_id": "req_garagemind_4",
+            "_type": "request",
+            "parentId": "wrk_garagemind",
+            "name": "4 · Créer un ordre valide",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/work-orders",
+            "headers": [
+                { "name": "Accept", "value": "application/json" },
+                { "name": "Content-Type", "value": "application/json" }
+            ],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": ""
+            },
+            "body": {
+                "mimeType": "application/json",
+                "text": "{\n\t\"vehicle_id\": 1,\n\t\"title\": \"Ratés moteur au ralenti\",\n\t\"symptoms\": \"Le moteur tremble au ralenti et le voyant moteur clignote.\",\n\t\"diagnostic_codes\": [\"P0300\"],\n\t\"mileage_at_intake\": 85000\n}"
+            },
+            "metaSortKey": -100
+        },
+        {
+            "_id": "req_garagemind_5",
+            "_type": "request",
+            "parentId": "wrk_garagemind",
+            "name": "5 · Lancer le diagnostic IA",
+            "method": "POST",
+            "url": "{{ _.base_url }}/api/work-orders/1/analyze",
+            "headers": [{ "name": "Accept", "value": "application/json" }],
+            "authentication": {
+                "type": "bearer",
+                "token": "{{ _.token }}",
+                "prefix": ""
+            },
+            "body": {},
+            "metaSortKey": -50
+        }
+    ]
+}
